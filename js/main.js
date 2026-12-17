@@ -74,7 +74,10 @@
                 (cidade ? "Cidade: " + cidade + "\n" : "");
 
       var url = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
-      window.open(url, "_blank", "noopener");
+      // "noopener" faz window.open retornar null, por isso o opener é limpo à mão.
+      var win = window.open(url, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = url;
     });
     form.nome.addEventListener("input", function () {
       form.nome.classList.remove("is-invalid");
